@@ -16,8 +16,6 @@ support channel.
 Never share credentials, access tokens, customer data or other
 confidential information in public issues or pull requests.
 
-For security vulnerabilities, please follow [SECURITY.md](SECURITY.md).
-
 ## Requirements for maintainers
 
 All commits must include a Developer Certificate of Origin (DCO)
