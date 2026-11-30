@@ -1,0 +1,53 @@
+#
+# Software Name: IoT CMP API - Bruno Collection
+# SPDX-FileCopyrightText: Copyright (c) Orange SA
+# SPDX-License-Identifier: MIT
+#
+# This software is distributed under the MIT license,
+# the text of which is available at https://opensource.org/license/MIT/
+# or see the "LICENSE" file for more details.
+#
+# Authors: See CONTRIBUTORS.txt
+# Software description: Bruno collection for Orange IoT Connectivity Management APIs.
+#
+
+opencollection: 1.0.0
+
+info:
+  name: IoT CMP API - Collection - 1.0
+config:
+  proxy:
+    inherit: true
+    config:
+      protocol: http
+      hostname: ""
+      port: ""
+      auth:
+        username: ""
+        password: ""
+        disabled: true
+      bypassProxy: ""
+
+request:
+  auth:
+    type: oauth2
+    flow: client_credentials
+    accessTokenUrl: https://api.orange.com/oauth/v3/token
+    credentials:
+      clientId: "{{Client_ID}}"
+      clientSecret: "{{Client_Secret}}"
+      placement: basic_auth_header
+    tokenConfig:
+      id: credentials
+      placement:
+        header: Bearer
+      source: access_token
+    settings:
+      autoFetchToken: true
+      autoRefreshToken: false
+bundled: false
+extensions:
+  bruno:
+    ignore:
+      - node_modules
+      - .git

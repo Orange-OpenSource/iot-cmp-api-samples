@@ -1,0 +1,55 @@
+#
+# Software Name: IoT CMP API - Bruno Collection
+# SPDX-FileCopyrightText: Copyright (c) Orange SA
+# SPDX-License-Identifier: MIT
+#
+# This software is distributed under the MIT license,
+# the text of which is available at https://opensource.org/license/MIT/
+# or see the "LICENSE" file for more details.
+#
+# Authors: See CONTRIBUTORS.txt
+# Software description: Bruno collection for Orange IoT Connectivity Management APIs.
+#
+
+info:
+  name: Get One Subscription Amounts (1)
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: https://iot.cmp.service.orange/traffic-tracking/v1/subscriptions/amounts
+  body:
+    type: json
+    data: |-
+      {
+        "subscription_ids": [
+          "{{subscriptionId}}"
+        ],
+        "date": "{{currentDay}}"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        // Get the current date
+        var currentDate = new Date();
+
+        // Format startDate as YYYY-MM-DD
+        var year = currentDate.getUTCFullYear();
+        var month = String(currentDate.getUTCMonth() + 1).padStart(2, '0');
+        var day = String(currentDate.getUTCDate()).padStart(2, '0');
+
+        // Format startDate as the first day of the current month at midnight UTC
+        var currentDay = `${year}-${month}-${day}`;
+
+        // Store it in an environment variable
+        bru.setGlobalEnvVar('currentDay', currentDay)
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,49 @@
+#
+# Software Name: IoT CMP API - Bruno Collection
+# SPDX-FileCopyrightText: Copyright (c) Orange SA
+# SPDX-License-Identifier: MIT
+#
+# This software is distributed under the MIT license,
+# the text of which is available at https://opensource.org/license/MIT/
+# or see the "LICENSE" file for more details.
+#
+# Authors: See CONTRIBUTORS.txt
+# Software description: Bruno collection for Orange IoT Connectivity Management APIs.
+#
+
+info:
+  name: Update One Device
+  type: http
+  seq: 2
+
+http:
+  method: PATCH
+  url: https://iot.cmp.service.orange/connectivity-directory/v1/devices/{{subscriptionId}}
+  body:
+    type: json
+    data: |-
+      {
+        "unique_identifier": "UID-987654",
+        "serial_number": "SN-123456789",
+        "contact": {
+          "name": "Alice Smith",
+          "email": "alice.smith@example.com",
+          "phone": "+1-555-987-6543"
+        },
+        "communication_module": {
+          "brand": "Huawei",
+          "model": "X500"
+        },
+        "location": "Warehouse A - Sector 5",
+        "category": "Industrial",
+        "description": "High-precision monitoring device",
+        "address": "123 Main Street, Springfield, USA",
+        "holder": "ACME Corporation"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

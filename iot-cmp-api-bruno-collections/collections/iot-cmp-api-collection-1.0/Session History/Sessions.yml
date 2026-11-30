@@ -1,0 +1,57 @@
+#
+# Software Name: IoT CMP API - Bruno Collection
+# SPDX-FileCopyrightText: Copyright (c) Orange SA
+# SPDX-License-Identifier: MIT
+#
+# This software is distributed under the MIT license,
+# the text of which is available at https://opensource.org/license/MIT/
+# or see the "LICENSE" file for more details.
+#
+# Authors: See CONTRIBUTORS.txt
+# Software description: Bruno collection for Orange IoT Connectivity Management APIs.
+#
+
+info:
+  name: Sessions
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: https://iot.cmp.service.orange/session-history/v1/subscriptions/{{subscriptionId}}/sessions?startDate={{startDateTime}}&endDate={{endDateTime}}&offset=0
+  params:
+    - name: startDate
+      value: "{{startDateTime}}"
+      type: query
+      description: 2026-08-01T00:00:00.000Z
+    - name: endDate
+      value: "{{endDateTime}}"
+      type: query
+      description: 2026-08-12T23:59:59.000Z
+    - name: offset
+      value: "0"
+      type: query
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        // Get the current date
+        var currentDate = new Date();
+
+        // Format startDate as the first day of the current month at midnight UTC
+        var start = new Date(Date.UTC(currentDate.getUTCFullYear(), currentDate.getUTCMonth(), 1, 0, 0, 0));
+
+        // Format endDate as the current day at 23:59:59 UTC
+        var end = new Date(Date.UTC(currentDate.getUTCFullYear(), currentDate.getUTCMonth(), currentDate.getUTCDate(), 23, 59, 59));
+
+        // Store it in an environment variable
+        bru.setGlobalEnvVar('startDateTime', start.toISOString())
+        bru.setGlobalEnvVar('endDateTime', end.toISOString())
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

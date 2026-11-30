@@ -1,0 +1,54 @@
+#
+# Software Name: IoT CMP API - Bruno Collection
+# SPDX-FileCopyrightText: Copyright (c) Orange SA
+# SPDX-License-Identifier: MIT
+#
+# This software is distributed under the MIT license,
+# the text of which is available at https://opensource.org/license/MIT/
+# or see the "LICENSE" file for more details.
+#
+# Authors: See CONTRIBUTORS.txt
+# Software description: Bruno collection for Orange IoT Connectivity Management APIs.
+#
+
+info:
+  name: Submit Sim Status
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: https://iot.cmp.service.orange/sim-lifecycle-management/v1/operations
+  body:
+    type: json
+    data: |2-
+        {
+          "version": "1.0",
+          "subscriptionIds": [
+            "{{subscriptionId}}"
+          ],
+          "requestedStatus": "ACTIVATED",
+          "statusDuration": null,
+          "defaultNextStatus": null,
+          "testMode": null
+        }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const operationId = res.body?.operation_id;
+
+          console.log('operation_id returned by POST:', operationId);
+
+          if (!operationId) {
+            throw new Error(`operation_id is missing from the response: ${JSON.stringify(res.body)}`);
+          }
+          bru.setEnvVar('lastOperationId', operationId);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
