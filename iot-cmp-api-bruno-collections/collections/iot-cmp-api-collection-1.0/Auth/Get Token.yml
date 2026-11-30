@@ -30,13 +30,6 @@ http:
     username: "{{Client_ID}}"
     password: "{{Client_Secret}}"
 
-runtime:
-  scripts:
-    - type: after-response
-      code: |-
-        // Store it in an environment variable
-        bru.setEnvVar('token', res.body.access_token)
-
 settings:
   encodeUrl: true
   timeout: 0
