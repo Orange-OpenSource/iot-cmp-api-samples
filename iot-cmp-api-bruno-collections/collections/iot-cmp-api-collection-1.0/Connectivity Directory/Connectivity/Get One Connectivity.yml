@@ -12,7 +12,7 @@
 #
 
 info:
-  name: Get One Connectivity
+  name: Get Connectivity by Subscription ID
   type: http
   seq: 1
 

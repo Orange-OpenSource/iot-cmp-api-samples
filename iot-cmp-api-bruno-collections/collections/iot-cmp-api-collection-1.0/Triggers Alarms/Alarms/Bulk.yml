@@ -27,7 +27,7 @@ http:
     data: |-
       [
         {
-          "id": 1083272156,
+          "id": {{alarmId}},
           "status": "CLOSED",
           "status_comment": "od_test"
         }

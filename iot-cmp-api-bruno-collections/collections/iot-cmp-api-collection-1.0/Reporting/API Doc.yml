@@ -23,9 +23,7 @@ info:
 http:
   method: GET
   url: https://iot.cmp.service.orange/reporting/v1/doc
-  auth:
-    type: bearer
-    token: "{{token}}"
+  auth: inherit
 
 settings:
   encodeUrl: true

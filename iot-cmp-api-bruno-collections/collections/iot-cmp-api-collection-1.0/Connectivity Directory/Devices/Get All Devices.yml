@@ -30,9 +30,7 @@ http:
     - name: limit
       value: "5"
       type: query
-  auth:
-    type: bearer
-    token: "{{token}}"
+  auth: inherit
 
 settings:
   encodeUrl: true

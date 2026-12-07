@@ -12,7 +12,7 @@
 #
 
 info:
-  name: Get One Sim
+  name: Get SIM by Subscription ID
   type: http
   seq: 1
 

@@ -29,7 +29,7 @@ http:
         "ids": {
           "id_field_type": "alarmId",
           "ids_array": [
-            "1083272156"
+            "{{alarmId}}"
           ]
         },
         "term": [

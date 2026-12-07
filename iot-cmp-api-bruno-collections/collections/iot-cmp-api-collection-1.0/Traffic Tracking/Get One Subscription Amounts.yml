@@ -12,41 +12,22 @@
 #
 
 info:
-  name: Get One Subscription Amounts (1)
+  name: Get One Subscription Amounts
   type: http
-  seq: 2
+  seq: 1
 
 http:
-  method: POST
-  url: https://iot.cmp.service.orange/traffic-tracking/v1/subscriptions/amounts
-  body:
-    type: json
-    data: |-
-      {
-        "subscription_ids": [
-          "{{subscriptionId}}"
-        ],
-        "date": "{{currentDay}}"
-      }
+  method: GET
+  url: https://iot.cmp.service.orange/traffic-tracking/v1/subscriptions/{{subscriptionId}}/amounts?billingCycle=CURRENT
+  params:
+    - name: billingCycle
+      value: CURRENT
+      type: query
+    - name: billingCycle
+      value: PREVIOUS
+      type: query
+      disabled: true
   auth: inherit
-
-runtime:
-  scripts:
-    - type: before-request
-      code: |-
-        // Get the current date
-        var currentDate = new Date();
-
-        // Format startDate as YYYY-MM-DD
-        var year = currentDate.getUTCFullYear();
-        var month = String(currentDate.getUTCMonth() + 1).padStart(2, '0');
-        var day = String(currentDate.getUTCDate()).padStart(2, '0');
-
-        // Format startDate as the first day of the current month at midnight UTC
-        var currentDay = `${year}-${month}-${day}`;
-
-        // Store it in an environment variable
-        bru.setGlobalEnvVar('currentDay', currentDay)
 
 settings:
   encodeUrl: true

@@ -21,3 +21,7 @@ variables:
     value: ""
   - name: simcardId
     value: ""
+  - name: alarmId
+    value: ""
+  - name: triggerId
+    value: ""
